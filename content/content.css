@@ -1,0 +1,636 @@
+/* ── Squarespace Pro ++ Content Styles ────────────────── */
+
+#sqp-shortcut-bar,
+#sqp-settings-overlay,
+#sqp-breakpoint-floating-panel {
+  --sqp-bg: rgba(17, 17, 17, 0.92);
+  --sqp-bg-solid: #1a1a1a;
+  --sqp-surface: rgba(255, 255, 255, 0.08);
+  --sqp-surface-hover: rgba(255, 255, 255, 0.14);
+  --sqp-surface-active: rgba(255, 255, 255, 0.2);
+  --sqp-text: #f0f0f0;
+  --sqp-text-dim: #999;
+  --sqp-accent: #6c5ce7;
+  --sqp-accent-hover: #7c6ef7;
+  --sqp-danger: #e74c3c;
+  --sqp-danger-hover: #c0392b;
+  --sqp-radius: 12px;
+  --sqp-radius-sm: 8px;
+  --sqp-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --sqp-transition: 0.15s ease;
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+  line-height: 1.4;
+}
+
+#sqp-shortcut-bar *,
+#sqp-settings-overlay *,
+#sqp-breakpoint-floating-panel * {
+  box-sizing: border-box;
+}
+
+/* ── Shortcut Bar ────────────────────────────────────── */
+
+#sqp-shortcut-bar {
+  position: fixed !important;
+  z-index: 999999 !important;
+  pointer-events: auto;
+  user-select: none;
+}
+
+#sqp-shortcut-bar.sqp-bar--centered {
+  bottom: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+
+.sqp-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--sqp-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--sqp-radius);
+  box-shadow: var(--sqp-shadow);
+}
+
+.sqp-bar-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 32px;
+  cursor: grab;
+  color: var(--sqp-text-dim);
+  opacity: 0.5;
+  transition: opacity var(--sqp-transition);
+}
+
+.sqp-bar-handle:hover {
+  opacity: 1;
+  color: var(--sqp-text);
+}
+
+.sqp-bar-handle:active {
+  cursor: grabbing;
+}
+
+.sqp-bar-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: var(--sqp-radius-sm);
+  background: var(--sqp-surface);
+  color: var(--sqp-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--sqp-transition);
+  white-space: nowrap;
+  outline: none;
+}
+
+.sqp-bar-btn:hover {
+  background: var(--sqp-surface-hover);
+  transform: translateY(-1px);
+}
+
+.sqp-bar-btn:active,
+.sqp-bar-btn--active {
+  background: var(--sqp-accent);
+  transform: translateY(0);
+}
+
+.sqp-bar-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--sqp-accent);
+}
+
+.sqp-bar-btn-icon {
+  display: flex;
+  align-items: center;
+  opacity: 0.85;
+}
+
+.sqp-bar-btn-label {
+  pointer-events: none;
+}
+
+.sqp-bar-btn--gear {
+  background: transparent;
+  padding: 8px;
+}
+
+.sqp-bar-btn--gear:hover {
+  background: var(--sqp-surface);
+}
+
+.sqp-bar-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* ── Floating Breakpoint Panel ───────────────────────── */
+
+#sqp-breakpoint-floating-panel {
+  position: fixed !important;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999998 !important;
+  pointer-events: auto;
+}
+
+.sqp-breakpoint-drag-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  cursor: grabbing;
+  touch-action: none;
+}
+
+.sqp-breakpoint-panel {
+  touch-action: none;
+  width: 320px;
+  background: var(--sqp-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--sqp-radius);
+  box-shadow: var(--sqp-shadow);
+  padding: 12px;
+  color: var(--sqp-text);
+}
+
+.sqp-breakpoint-content {
+  display: block;
+}
+
+.sqp-breakpoint-panel--collapsed .sqp-breakpoint-content {
+  display: none;
+}
+
+.sqp-breakpoint-panel--collapsed .sqp-breakpoint-drag-handle {
+  margin-bottom: 0;
+}
+
+.sqp-breakpoint-panel--dragging {
+  cursor: grabbing;
+  will-change: left, top;
+}
+
+.sqp-breakpoint-drag-handle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -4px -4px 10px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #aaa;
+  cursor: grab;
+  user-select: none;
+}
+
+.sqp-breakpoint-fold-toggle {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f0f0f0;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sqp-breakpoint-fold-toggle:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.sqp-breakpoint-fold-toggle:focus {
+  outline: none;
+  border-color: #6c5ce7;
+}
+
+.sqp-breakpoint-drag-handle:active {
+  cursor: grabbing;
+}
+
+.sqp-breakpoint-drag-dots {
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -1px;
+  opacity: 0.9;
+}
+
+.sqp-breakpoint-drag-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sqp-breakpoint-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.sqp-breakpoint-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sqp-breakpoint-subtitle {
+  font-size: 11px;
+  color: #888;
+}
+
+.sqp-breakpoint-presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.sqp-breakpoint-preset {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #f0f0f0;
+  text-align: left;
+  padding: 7px 8px;
+  cursor: pointer;
+}
+
+.sqp-breakpoint-preset:hover {
+  border-color: #6c5ce7;
+}
+
+.sqp-breakpoint-preset.active {
+  border-color: #6c5ce7;
+  background: rgba(108, 92, 231, 0.2);
+}
+
+.sqp-breakpoint-preset--warn {
+  border-color: rgba(249, 115, 22, 0.55);
+}
+
+.sqp-breakpoint-preset-name {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sqp-breakpoint-preset-px {
+  display: block;
+  font-size: 10px;
+  color: #aaa;
+  margin-top: 1px;
+}
+
+.sqp-breakpoint-manual-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sqp-breakpoint-slider {
+  width: 100%;
+  accent-color: #6c5ce7;
+}
+
+.sqp-breakpoint-manual {
+  width: 76px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  color: #f0f0f0;
+  padding: 8px 10px;
+  font-size: 12px;
+  outline: none;
+}
+
+.sqp-breakpoint-manual:focus {
+  border-color: #6c5ce7;
+}
+
+.sqp-breakpoint-unit {
+  font-size: 11px;
+  color: #888;
+}
+
+.sqp-breakpoint-warning {
+  display: none;
+  font-size: 11px;
+  line-height: 1.3;
+  color: #fdbb74;
+  background: rgba(249, 115, 22, 0.1);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  border-radius: 7px;
+  padding: 7px 8px;
+  margin-bottom: 8px;
+}
+
+.sqp-breakpoint-warning.show {
+  display: block;
+}
+
+.sqp-breakpoint-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sqp-breakpoint-reset,
+.sqp-breakpoint-apply {
+  flex: 1;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 10px;
+  cursor: pointer;
+}
+
+.sqp-breakpoint-reset {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.sqp-breakpoint-reset:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.sqp-breakpoint-reset.success {
+  background: #16a34a;
+}
+
+.sqp-breakpoint-apply {
+  background: #6c5ce7;
+}
+
+.sqp-breakpoint-apply:hover {
+  background: #5b4bd4;
+}
+
+.sqp-breakpoint-apply.success {
+  background: #16a34a;
+}
+
+/* ── Settings Overlay ────────────────────────────────── */
+
+#sqp-settings-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000000 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sqp-settings-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.sqp-settings-panel {
+  position: relative;
+  width: 380px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: var(--sqp-bg-solid);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--sqp-radius);
+  box-shadow: var(--sqp-shadow);
+  padding: 24px;
+  color: var(--sqp-text);
+}
+
+.sqp-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.sqp-settings-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--sqp-text);
+}
+
+.sqp-settings-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sqp-text-dim);
+  cursor: pointer;
+  transition: all var(--sqp-transition);
+}
+
+.sqp-settings-close:hover {
+  background: var(--sqp-surface);
+  color: var(--sqp-text);
+}
+
+.sqp-settings-section {
+  margin-bottom: 20px;
+}
+
+.sqp-settings-section:last-child {
+  margin-bottom: 0;
+}
+
+.sqp-settings-section h3 {
+  margin: 0 0 12px 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sqp-text-dim);
+}
+
+.sqp-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--sqp-radius-sm);
+  margin-bottom: 4px;
+  background: var(--sqp-surface);
+}
+
+.sqp-settings-row-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sqp-settings-row--custom {
+  gap: 8px;
+}
+
+.sqp-settings-custom-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sqp-settings-row-sub {
+  font-size: 11px;
+  color: var(--sqp-text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sqp-settings-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sqp-text-dim);
+  cursor: pointer;
+  transition: all var(--sqp-transition);
+  flex-shrink: 0;
+}
+
+.sqp-settings-delete:hover {
+  background: rgba(231, 76, 60, 0.2);
+  color: var(--sqp-danger);
+}
+
+.sqp-settings-empty {
+  font-size: 12px;
+  color: var(--sqp-text-dim);
+  margin: 8px 0;
+  text-align: center;
+}
+
+.sqp-settings-add {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.sqp-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--sqp-text);
+  font-size: 12px;
+  outline: none;
+  transition: border-color var(--sqp-transition);
+}
+
+.sqp-input::placeholder {
+  color: var(--sqp-text-dim);
+}
+
+.sqp-input:focus {
+  border-color: var(--sqp-accent);
+}
+
+.sqp-btn-add {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: var(--sqp-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--sqp-transition);
+}
+
+.sqp-btn-add:hover {
+  background: var(--sqp-accent-hover);
+}
+
+.sqp-settings-hint {
+  font-size: 11px;
+  color: var(--sqp-text-dim);
+  margin: 8px 0 0 0;
+}
+
+/* ── Toggle Switch ───────────────────────────────────── */
+
+.sqp-toggle {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.sqp-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.sqp-toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background var(--sqp-transition);
+}
+
+.sqp-toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform var(--sqp-transition);
+}
+
+.sqp-toggle input:checked + .sqp-toggle-slider {
+  background: var(--sqp-accent);
+}
+
+.sqp-toggle input:checked + .sqp-toggle-slider::before {
+  transform: translateX(18px);
+}
+
+.sqp-toggle input:focus-visible + .sqp-toggle-slider {
+  box-shadow: 0 0 0 2px var(--sqp-accent);
+}
